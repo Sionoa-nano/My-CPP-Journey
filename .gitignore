@@ -1,0 +1,53 @@
+# ===== Visual Studio / MSBuild 编译产物 =====
+# 输出目录与中间目录（VS 会在项目目录下生成 <项目名>\<平台>\<配置>\）
+x64/
+x86/
+ARM64/
+[Dd]ebug/
+[Rr]elease/
+
+# IDE 缓存
+.vs/
+*.user
+*.suo
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# 目标文件 / 可执行文件
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.obj.dt.d.json
+*.obj.dt.module.json
+*.module.json.command
+*.recipe
+
+# 构建日志
+*.log
+*.tlog
+*.lastbuildstate
+
+# GCC / Clang（以后跨平台时用得上）
+*.o
+*.out
+*.dSYM/
+
+# ===== 编辑器 =====
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/c_cpp_properties.json
+.idea/
+
+# ===== 系统 =====
+Thumbs.db
+Desktop.ini
+.DS_Store
