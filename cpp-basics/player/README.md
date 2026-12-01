@@ -45,3 +45,6 @@ YG HP: 50/100
 | `const` 成员函数 | `bool IsDead() const` | 只读函数，可被 `const` 对象调用 |
 | 伤害钳制 | `hp_ = std::max(0, hp_ - dmg)` | 防止血量变负数 |
 | 治疗钳制 | `hp_ = std::min(maxHp_, hp_ + amount)` | 防止治疗超过上限 |
+2026.12.1
+## 测试
+这是我在学习 Git 的提交流程。
