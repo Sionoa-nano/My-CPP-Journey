@@ -14,6 +14,12 @@ ARM64/
 *.VC.db
 *.VC.VC.opendb
 
+# Linux 编译产物（无后缀的可执行文件，按路径精确排除）
+/cpp-basics/addressbook/main
+/cpp-basics/addressbook/addressbook
+/cpp-basics/addressbook/app
+/cpp-basics/player/player
+
 # 目标文件 / 可执行文件
 *.exe
 *.dll
