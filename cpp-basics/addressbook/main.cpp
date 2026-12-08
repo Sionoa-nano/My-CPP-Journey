@@ -50,7 +50,57 @@ void inputsex(addressbook *book, int index)
         }
     }
 }
+// 按年龄排序显示（desc = true 从大到小，false 从小到大）
+void sortAndShow(addressbook *book, bool desc)
+{
+    // 1. 复制一份，原数组不动
+    person tmp[MAX_SIZE];
+    for (int i = 0; i < book->size; i++)
+    {
+        tmp[i] = book->personArray[i];
+    }
 
+    // 2. 对副本冒泡排序
+    for (int i = 0; i < book->size - 1; i++)
+    {
+        for (int j = 0; j < book->size - i - 1; j++)
+        {
+            bool needSwap = desc ? (tmp[j].age < tmp[j + 1].age)
+                                 : (tmp[j].age > tmp[j + 1].age);
+            if (needSwap)
+            {
+                person temp = tmp[j];
+                tmp[j] = tmp[j + 1];
+                tmp[j + 1] = temp;
+            }
+        }
+    }
+
+    // 3. 显示副本
+    for (int i = 0; i < book->size; i++)
+    {
+        cout << "姓名：" << tmp[i].name << "\t";
+        cout << "性别：" << (tmp[i].sex == 1 ? "男" : "女") << "\t";
+        cout << "年龄：" << tmp[i].age << "\t";
+        cout << "电话：" << tmp[i].phone << "\t";
+        cout << "地址：" << tmp[i].address << endl;
+        cout << "------------------------" << endl;
+    }
+}
+// 按添加时间显示联系人
+void timeshow(addressbook *book)
+{
+    cout << "联系人信息：" << endl;
+    for (int i = 0; i < book->size; i++)
+    {
+        cout << "姓名：" << book->personArray[i].name << "\t";
+        cout << "性别：" << (book->personArray[i].sex == 1 ? "男" : "女") << "\t";
+            cout << "年龄：" << book->personArray[i].age << "\t";
+            cout << "电话：" << book->personArray[i].phone << "\t";
+            cout << "地址：" << book->personArray[i].address << endl;
+            cout << "------------------------" << endl;
+        }
+    }
 // 添加联系人
 void addperson(addressbook *book)
 {
@@ -77,7 +127,7 @@ void addperson(addressbook *book)
     }
 }
 // 显示联系人
-void showperson(const addressbook *book)
+void showperson(addressbook *book)
 {
     if (book->size == 0)
     {
@@ -85,15 +135,25 @@ void showperson(const addressbook *book)
     }
     else
     {
-        cout << "联系人信息：" << endl;
-        for (int i = 0; i < book->size; i++)
+        cout << "请选择显示方式：" << endl;
+        cout << "1. 按添加时间显示" << endl;
+        cout << "2. 按年龄从大到小显示" << endl;
+        cout << "3. 按年龄从小到大显示" << endl;
+        int choice = readInt("请输入您的选择：");
+        switch (choice)
         {
-            cout << "姓名：" << book->personArray[i].name << "\t";
-            cout << "性别：" << (book->personArray[i].sex == 1 ? "男" : "女") << "\t";
-            cout << "年龄：" << book->personArray[i].age << "\t";
-            cout << "电话：" << book->personArray[i].phone << "\t";
-            cout << "地址：" << book->personArray[i].address << endl;
-            cout << "------------------------" << endl;
+        case 1:
+            timeshow(book);
+            break;
+        case 2:
+            sortAndShow(book, true);
+            break;
+        case 3:
+            sortAndShow(book, false);
+            break;
+        default:
+            cout << "无效的选择，请重新输入" << endl;
+            break;
         }
     }
 }
